@@ -1,0 +1,60 @@
+{
+  "path": "/rodec-bunk-02",
+  "title": "BUNK 02.",
+  "title_em": "Dual discrete phono preamp and equalizer.",
+  "hero_image": "src/img/bunk-02/three-quarter.webp",
+  "hero_style": "light",
+  "lead": "Two complete phono stages, a three-band Baxandall equalizer and a volume output in one steel chassis with walnut cheeks. Connect a turntable, connect active speakers, and BUNK 02 is the whole front end of the system.",
+  "specs": [
+    ["Phono", "2 MM stages: MX180 and Discrete"],
+    ["Line", "1 line input, for CD, streamer or DAC"],
+    ["EQ", "LOW, MID, HIGH, hard bypass"],
+    ["Output", "Volume, −∞ to 0 dB"]
+  ],
+  "panels": [
+    {
+      "image": "src/img/bunk-02/front.webp",
+      "heading": "Front panel",
+      "alt": "BUNK 02 front panel",
+      "items": [
+        {"name": "Gain", "label": "GAIN", "at": [110, 190], "rect": [125, 230, 265, 370],
+         "text": "Sets how hard the input stage works. Phono: 42 dB at 12 o'clock, up to 62 dB. Line: 0 dB at 12 o'clock, up to 20 dB. Set it by the meters, not for loudness: that is what VOLUME is for."},
+        {"name": "Level meters", "at": [455, 215], "rect": [335, 125, 425, 365],
+         "text": "Left and right, green, yellow and red. Set GAIN so the meters dance in the green on loud passages and never stay at the top."},
+        {"name": "Input select", "label": "PHONO · LINE", "at": [520, 215], "rect": [475, 260, 568, 350],
+         "text": "Pressed (●): PHONO, the turntable on PHONO IN. Released (○): LINE, a CD player, streamer or DAC on LINE IN."},
+        {"name": "Phono stage", "label": "MX180 · DISCRETE", "at": [673, 215], "rect": [628, 260, 718, 350],
+         "text": "Picks one of the two phono stages. Pressed (●): MX180, derived from the phono stage of the Rodec MX180. Released (○): DISCRETE, the fully discrete circuit. Switching is instant and polarity is matched."},
+        {"name": "Low", "label": "LOW", "at": [953, 470], "rect": [890, 230, 1015, 360],
+         "text": "±12 dB shelf at 85 Hz. It is a wide shelf: it keeps rising below 85 Hz and reaches about ±21 dB at 20 Hz, so small moves go a long way."},
+        {"name": "Mid", "label": "MID", "at": [1183, 470], "rect": [1125, 230, 1250, 360],
+         "text": "±11 dB bell at 1 kHz, broad, with a Q of about 0.9."},
+        {"name": "High", "label": "HIGH", "at": [1413, 470], "rect": [1360, 230, 1490, 360],
+         "text": "±12 dB shelf at 6 kHz, about ±14 dB at 20 kHz."},
+        {"name": "EQ on", "label": "EQ ON", "at": [1520, 130], "rect": [1368, 125, 1458, 215],
+         "text": "Lit: the equalizer is in the signal path. Released: the EQ circuit leaves the signal path entirely (hard bypass)."},
+        {"name": "Volume", "label": "VOLUME", "at": [1810, 150], "rect": [1615, 205, 1810, 395],
+         "text": "Output level, from −∞ to 0 dB. It only sets how loud the room is; the circuits before it stay at their best operating level."},
+        {"name": "Power", "at": [1620, 120], "rect": [1700, 95, 1755, 147],
+         "text": "Power switch, relay switched. The blue LED shows the unit is on."}
+      ]
+    },
+    {
+      "image": "src/img/bunk-02/rear.webp",
+      "heading": "Rear panel",
+      "alt": "BUNK 02 rear panel",
+      "items": [
+        {"name": "Power input", "label": "12V DC", "at": [675, 230], "rect": [628, 272, 722, 385],
+         "text": "12 V DC supply input. Use the power unit included with BUNK 02."},
+        {"name": "Output", "label": "OUT", "at": [855, 90], "rect": [805, 135, 910, 370],
+         "text": "RCA, left and right, volume controlled, 220 Ω. To active speakers, a power amplifier with a level input, or the line input of an amplifier. Recommended load 25 kΩ, minimum 2 kΩ."},
+        {"name": "Line input", "label": "LINE IN", "at": [1137, 90], "rect": [1085, 135, 1190, 370],
+         "text": "RCA, left and right, for a CD player, streamer or DAC. Select it with PHONO · LINE released."},
+        {"name": "Phono input", "label": "PHONO IN", "at": [1313, 90], "rect": [1262, 135, 1365, 370],
+         "text": "RCA, left and right, for a moving magnet (MM) cartridge: 47 kΩ, 200 pF."},
+        {"name": "Ground", "label": "GND", "at": [1540, 250], "rect": [1495, 305, 1590, 390],
+         "text": "Knurled ground terminal. Connect the ground wire of the turntable here."}
+      ]
+    }
+  ]
+}

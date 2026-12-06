@@ -1,0 +1,18 @@
+{
+  "_about": "Pages that were not on the old Google Sites site. tools/build.py adds them to the navigation (after the entry named in 'after') and to the product grid on the home page. Page text lives in src/content/<path>/index.html, annotated pages in src/annotations/.",
+  "navigation": [
+    {
+      "after": "/rodec-one",
+      "item": {"title": "Rodec BUNK 02", "type": "page", "path": "/rodec-bunk-02", "children": [
+        {"title": "Data & dimensions", "type": "page", "path": "/rodec-bunk-02/data-dimensions"}
+      ]}
+    }
+  ],
+  "pages": [
+    {"path": "/rodec-bunk-02", "title": "Rodec BUNK 02"},
+    {"path": "/rodec-bunk-02/data-dimensions", "title": "Data & dimensions"}
+  ],
+  "home_tiles": [
+    {"after": "/rodec-one", "name": "Rodec BUNK 02", "href": "/rodec-bunk-02", "img": "/assets/bunk-02/front-angled.webp", "sub": "Dual phono preamp and EQ"}
+  ]
+}

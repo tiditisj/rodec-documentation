@@ -19,6 +19,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
 SRC = ROOT / "src"
 SITE = json.loads((ROOT / "site.json").read_text())
+# Pages that were not on the old site: src/extra-pages.json
+EXTRA = json.loads((SRC / "extra-pages.json").read_text()) if (SRC / "extra-pages.json").exists() else {}
+for _n in EXTRA.get("navigation", []):
+    _paths = [it.get("path") for it in SITE["navigation"]]
+    _at = _paths.index(_n["after"]) + 1 if _n.get("after") in _paths else len(_paths)
+    SITE["navigation"].insert(_at, _n["item"])
+SITE["pages"] += EXTRA.get("pages", [])
 PAGES = {p["path"]: p for p in SITE["pages"]}
 HOME_PATHS = ("/", "/documentation-home")
 
@@ -80,7 +87,7 @@ def video_section(path):
 </section>"""
 
 
-HIDE_FROM_MENU = {"/untitled-page", "/rodec-one/appendix-a-dimensions"}
+HIDE_FROM_MENU = {"/untitled-page", "/rodec-one/appendix-a-dimensions", "/rodec-bunk-02"}
 
 ARROW = '<span class="arr" aria-hidden="true">&rarr;</span>'
 EXT = '<span class="ext" aria-hidden="true">&#8599;</span>'
@@ -555,6 +562,12 @@ def build_home(path):
     tiles = re.findall(r'<div class="col">\s*<h2[^>]*>(.*?)</h2>\s*<a href="([^"]+)"><img src="([^"]+)"[^>]*></a>'
                        r'(?:<p><a [^>]*>(.*?)</a></p>)?\s*</div>', body, re.S)
     cards = []
+    for t in EXTRA.get("home_tiles", []):
+        if t["href"] in HIDE_FROM_MENU:
+            continue
+        hrefs = [h for _, h, _, _ in tiles]
+        at = hrefs.index(t["after"]) + 1 if t.get("after") in hrefs else len(tiles)
+        tiles.insert(at, (t["name"], t["href"], t["img"], t.get("sub", "")))
     for i, (name, href, img, sub) in enumerate(tiles, 1):
         top = ITEM.get(href)
         cards.append(
@@ -891,13 +904,13 @@ def main():
     (OUT / "assets" / "css").mkdir(parents=True)
     shutil.copy(SRC / "rodec-docs.css", OUT / "assets" / "css" / "rodec-docs.css")
     shutil.copytree(SRC / "img", OUT / "assets" / "brand",
-                    ignore=shutil.ignore_patterns("channel-control", "renders", "panels-sharp", "100-series", "breakout", "video"))
+                    ignore=shutil.ignore_patterns("channel-control", "renders", "panels-sharp", "100-series", "breakout", "video", "bunk-02"))
     (OUT / "assets" / "pages").mkdir(parents=True)
     for f in (SRC / "pages").glob("*.*"):
         if f.suffix in (".css", ".js"):
             shutil.copy(f, OUT / "assets" / "pages" / f.name)
     shutil.copytree(SRC / "img" / "renders", OUT / "assets" / "renders")
-    for d in ("100-series", "breakout", "video"):   # converted documents, video posters
+    for d in ("100-series", "breakout", "video", "bunk-02"):   # converted documents, video posters
         if (SRC / "img" / d).exists():
             shutil.copytree(SRC / "img" / d, OUT / "assets" / d)
     (OUT / ".nojekyll").write_text("")
