@@ -87,6 +87,8 @@ def video_section(path):
 </section>"""
 
 
+# unreleased pages: online but kept out of search engines until launch
+NOINDEX = {"/rodec-bunk-02"}
 HIDE_FROM_MENU = {"/untitled-page", "/rodec-one/appendix-a-dimensions", "/rodec-bunk-02"}
 
 ARROW = '<span class="arr" aria-hidden="true">&rarr;</span>'
@@ -364,6 +366,8 @@ def layout(path, title, main, current_nav, description="", head="", scripts=""):
         scripts += '<script src="/assets/pages/video.js" defer></script>'
     canonical = f"https://documentation.rodec.com{path}"
     nav = render_nav(current_nav)
+    if any(path == p or path.startswith(p + "/") for p in NOINDEX):
+        head = '<meta name="robots" content="noindex, nofollow">' + head
     return f"""<!doctype html>
 <html lang="en">
 <head>
