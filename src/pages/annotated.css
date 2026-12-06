@@ -113,7 +113,7 @@
 }
 .an-hero.visual.dark .rdc-copy { color: #fff; }
 .an-hero.visual.dark .crumbs, .an-hero.visual.dark .crumbs a { color: rgba(255,255,255,.6); }
-.an-hero.visual.light { background: var(--rdc-paper) var(--hero) calc(100% - 4vw) 50% / auto 88% no-repeat; }
+.an-hero.visual.light { background: var(--rdc-paper) var(--hero) calc(100% - 4vw) 50% / var(--hero-size, auto 88%) no-repeat; }
 .an-hero.visual.light .rdc-specs { border-top-color: var(--rdc-line); }
 .an-hero.visual.light .rdc-specs div + div { border-left-color: var(--rdc-line); }
 
@@ -189,3 +189,12 @@
     .fr-split, .fr-split.with-img { grid-template-columns: 1fr; gap: 1.5rem; }
     .fr-mods { grid-template-columns: 1fr 1fr; }
 }
+
+/* wide hero images (hero_size): above the text once the text column needs the room */
+@media (max-width: 1439.98px) {
+    .an-hero.visual.light.sized { background-size: auto 13rem; background-position: calc(100% - 2vw) 1.5rem; padding-top: 16rem; min-height: 0; }
+}
+@media (max-width: 575.98px) {
+    .an-hero.visual.light.sized { background-size: auto 9rem; padding-top: 11.5rem; }
+}
+

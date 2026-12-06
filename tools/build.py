@@ -853,7 +853,8 @@ def build_annotated(path, cfg):
     hero_img = ""
     if cfg.get("hero_image"):
         url = hero_asset(cfg["hero_image"], "hero-" + _slug(path))
-        hero_img = f' style="--hero:url({url})"'
+        size = f";--hero-size:{cfg['hero_size']}" if cfg.get("hero_size") else ""
+        hero_img = f' style="--hero:url({url}){size}"'
     top = TOP_OF.get(path)
     idx = product_index(top) if top else ""
     title, em = cfg.get("title") or fallback, cfg.get("title_em")
@@ -863,7 +864,7 @@ def build_annotated(path, cfg):
         lead += '<div class="rdc-specs">' + "".join(
             f"<div><span>{esc(k)}</span>{v}</div>" for k, v in cfg["specs"]) + "</div>"
     main = f"""<div class="an">
-<section class="an-hero{' visual ' + cfg.get('hero_style', 'dark') if hero_img else ''}"{hero_img}>
+<section class="an-hero{' visual ' + cfg.get('hero_style', 'dark') if hero_img else ''}{' sized' if cfg.get('hero_size') else ''}"{hero_img}>
   <div class="rdc-label">{f"<span class=idx>{idx}</span>" if idx else ""}<span class="rule"></span>{esc(top["title"]) if top else "Rodec"}</div>
   {crumbs(path)}
   <h1 class="rdc-title">{h1}</h1>
