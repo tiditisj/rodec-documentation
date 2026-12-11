@@ -88,8 +88,8 @@ def video_section(path):
 
 
 # unreleased pages: online but kept out of search engines until launch
-NOINDEX = {"/rodec-bunk-02"}
-HIDE_FROM_MENU = {"/untitled-page", "/rodec-one/appendix-a-dimensions", "/rodec-bunk-02"}
+NOINDEX = set()
+HIDE_FROM_MENU = {"/untitled-page", "/rodec-one/appendix-a-dimensions"}
 
 ARROW = '<span class="arr" aria-hidden="true">&rarr;</span>'
 EXT = '<span class="ext" aria-hidden="true">&#8599;</span>'
